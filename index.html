@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#1E3A8A" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Quiz Biblico AI</title>
+    <link rel="manifest" href="manifest.json" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+            },
+            colors: {
+              biblical: {
+                deepblue: 'var(--primary)',
+                gold: 'var(--secondary)',
+                goldlight: 'var(--secondary-light)',
+                parchment: 'var(--bg-main)',
+                clay: 'var(--accent)'
+              },
+              theme: {
+                bg: 'var(--bg-main)',
+                card: 'var(--bg-card)',
+                text: 'var(--text-main)',
+                muted: 'var(--text-muted)',
+                border: 'var(--border)',
+                'bg-muted': 'var(--bg-muted)',
+              }
+            },
+            animation: {
+              'success-pop': 'success-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+              'page-enter': 'pageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both',
+              'star-burst': 'zoomFade 1s ease-out forwards',
+            },
+            keyframes: {
+              successPop: {
+                '0%': { transform: 'scale(1)' },
+                '50%': { transform: 'scale(1.03)' },
+                '100%': { transform: 'scale(1)' },
+              },
+              pageEnter: {
+                '0%': { 
+                  opacity: '0',
+                  transform: 'translateY(20px) scale(0.98)'
+                },
+                '100%': { 
+                  opacity: '1',
+                  transform: 'translateY(0) scale(1)'
+                },
+              },
+              shake: {
+                '0%, 100%': { transform: 'translateX(0)' },
+                '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-8px)' },
+                '20%, 40%, 60%, 80%': { transform: 'translateX(8px)' },
+              },
+              zoomFade: {
+                '0%': { transform: 'scale(0) rotate(0deg)', opacity: '0' },
+                '20%': { opacity: '1' },
+                '50%': { transform: 'scale(1.8) rotate(180deg)', opacity: '1' },
+                '100%': { transform: 'scale(2.5) rotate(360deg)', opacity: '0' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      :root {
+        /* Default fallback values */
+        --bg-main: #FDFBF7;
+        --bg-card: #FFFFFF;
+        --text-main: #1E293B;
+        --text-muted: #64748B;
+        --primary: #1E3A8A;
+        --secondary: #D4AF37;
+        --secondary-light: #F3E5AB;
+        --accent: #B45309;
+        --border: #E2E8F0;
+        --bg-muted: #F1F5F9;
+      }
+      
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* FIX: Force pointer cursor on all buttons */
+      button:not(:disabled), [role="button"]:not(:disabled) {
+        cursor: pointer;
+      }
+
+      @keyframes success-pop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.03); }
+        100% { transform: scale(1); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="index.tsx"></script>
+  </body>
+</html>

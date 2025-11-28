@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Quiz Biblico AI",
+  "description": "Un'applicazione interattiva di quiz biblici potenziata dall'IA che genera quiz personalizzati basati su temi, libri e livelli di difficoltà utilizzando Gemini.",
+  "requestFramePermissions": []
+}

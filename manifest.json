@@ -1,0 +1,21 @@
+{
+  "name": "Quiz Biblico AI",
+  "short_name": "BiblioQuiz",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FDFBF7",
+  "theme_color": "#1E3A8A",
+  "description": "Quiz biblici interattivi generati dall'IA",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2665/2665445.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2665/2665445.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
